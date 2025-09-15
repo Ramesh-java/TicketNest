@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: 1357
+      MYSQL_DATABASE: ticketnest
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  springboot-app:
+    build: .
+    container_name: booking-system
+    depends_on:
+      - mysql
+    environment:
+      SPRING_APPLICATION_NAME: BookingSystem
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/ticketnest
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 1357
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_SHOW_SQL: "true"
+
+      SPRING_MAIL_HOST: smtp.gmail.com
+      SPRING_MAIL_PORT: 587
+      SPRING_MAIL_USERNAME: rameshnagappan07@gmail.com
+      SPRING_MAIL_PASSWORD: your_email_app_password
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_AUTH: "true"
+      SPRING_MAIL_PROPERTIES_MAIL_SMTP_STARTTLS_ENABLE: "true"
+
+      STRIPE_API_KEY: your_stripe_key
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:

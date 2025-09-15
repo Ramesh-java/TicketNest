@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: BookingSystem
+  datasource:
+    url: jdbc:mysql://localhost:3306/ticketnest
+    username: root
+    password: 1357
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: rameshnagappan07@gmail.com
+    password: ${smtp-passkey}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+
+stripe:
+  api:
+    key: ${api-key}

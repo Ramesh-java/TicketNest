@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="822763e1-daf4-4f92-a76f-fa80a04536b1" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="2vrRvQ8pJOrGCL7Uh36WRBzab5C" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RequestMappingsPanelOrder0": "0",
+    "RequestMappingsPanelOrder1": "1",
+    "RequestMappingsPanelWidth0": "75",
+    "RequestMappingsPanelWidth1": "75",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "Spring Boot.BookingSystemApplication.executor": "Run",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/ramesh/Vas/TicketNest-main",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Artifacts",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "reference.projectsettings.compiler.annotationProcessors",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="BookingSystemApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <envs>
+        <env name="api-key" value="sk_test_51R0dgdP8Z7VZHYV3LwwJVdNBOvs5cWf45C8ygOktCTx6YSbz21NhJLdu3CXtlNnGOLb5WMfThywWXxtsOLvgN7wo00qZ5yXdwu" />
+        <env name="smtp-passkey" value="otukgfdrxahfmslt" />
+      </envs>
+      <module name="BookingSystem" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.example.bookingsystem.BookingSystemApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.20224.419" />
+        <option value="bundled-js-predefined-d6986cc7102b-410509235cf1-JavaScript-IU-242.20224.419" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="822763e1-daf4-4f92-a76f-fa80a04536b1" name="Changes" comment="" />
+      <created>1744901437155</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1744901437155</updated>
+      <workItem from="1744901438373" duration="773000" />
+      <workItem from="1744949540393" duration="7189000" />
+      <workItem from="1745073612104" duration="1687000" />
+      <workItem from="1745126265699" duration="1018000" />
+      <workItem from="1745306749215" duration="32000" />
+      <workItem from="1745763150361" duration="767000" />
+      <workItem from="1745843422670" duration="57000" />
+      <workItem from="1748152181444" duration="5493000" />
+      <workItem from="1748516341095" duration="4284000" />
+      <workItem from="1751272583064" duration="1191000" />
+      <workItem from="1751307423707" duration="2563000" />
+      <workItem from="1751351996051" duration="13000" />
+      <workItem from="1751551210596" duration="13000" />
+      <workItem from="1753623836488" duration="2322000" />
+      <workItem from="1753938339568" duration="1162000" />
+      <workItem from="1754201658060" duration="25000" />
+      <workItem from="1754277790585" duration="663000" />
+      <workItem from="1756364930587" duration="770000" />
+      <workItem from="1756617174328" duration="25000" />
+      <workItem from="1756739326228" duration="1009000" />
+      <workItem from="1757908788494" duration="303000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
