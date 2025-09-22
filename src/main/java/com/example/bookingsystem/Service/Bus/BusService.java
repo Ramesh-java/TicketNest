@@ -25,6 +25,12 @@ public class BusService {
     @Autowired
     private UserRepository userRepository;
 
+    public BusService(BusRepository busRepository, BusTicketRepository busTicketService, UserRepository userRepository){
+        this.busRepository=busRepository;
+        ticketRepository=busTicketService;
+        this.userRepository=userRepository;
+    }
+
     public List<Bus> returnBuses(){
         return busRepository.findAll();
     }
