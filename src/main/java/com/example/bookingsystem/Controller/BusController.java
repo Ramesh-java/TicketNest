@@ -10,24 +10,24 @@ import com.example.bookingsystem.Payment.PaymentService;
 import com.example.bookingsystem.Service.Bus.BusService;
 import com.example.bookingsystem.Service.Bus.BusTicketService;
 import com.example.bookingsystem.Service.OrderService;
+import com.example.bookingsystem.config.SecurityUtils;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.util.List;
 @CrossOrigin(origins = "*")
-@Controller
+@RestController
+@RequestMapping("/api/bus")
 public class BusController {
-    public BusController(BusService busService, BusTicketService busTicketService, PaymentService paymentService, OrderService orderService) {
+    public BusController(BusService busService, BusTicketService busTicketService, PaymentService paymentService, OrderService orderService, SecurityUtils securityUtils) {
         this.busService = busService;
         this.busTicketService = busTicketService;
         this.paymentService = paymentService;
         this.orderService = orderService;
+        this.securityUtils = securityUtils;
     }
 
 
@@ -38,49 +38,48 @@ public class BusController {
     private final PaymentService paymentService;
 
     private final OrderService orderService;
+    
+    private final SecurityUtils securityUtils;
     //@Autowired
     //private UserController userController;
 
 
 
-    @GetMapping("/bus")
-    public String listOfBus(Model model){
-        List<Bus> busList =  busService.returnBuses();
-        model.addAttribute("List", busList);
-        return "Bus";
+    @GetMapping("")
+    public ResponseEntity<List<Bus>> listOfBus(){
+        List<Bus> busList = busService.returnBuses();
+        return ResponseEntity.ok(busList);
     }
+    
+    @GetMapping("/{id}")
+    public ResponseEntity<Bus> getBusById(@PathVariable Long id){
+        Bus bus = busService.getBus(id);
+        return ResponseEntity.ok(bus);
+    }
+    
     @GetMapping("/seat/{id}")
-    public String busSeats(@PathVariable Long id,Model model){
-        model.addAttribute("id",id);
+    public ResponseEntity<List<Integer>> busSeats(@PathVariable Long id){
         List<Integer> availableSeats = busService.allTickets(busService.getBus(id));
-        model.addAttribute("availableSeats",availableSeats);
-        return "BusSeats";
+        return ResponseEntity.ok(availableSeats);
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Bus>> returnBus(@RequestParam("from") String from, @RequestParam("to") String to, @RequestParam("date") String date){
+        List<Bus> busList = busService.findBySourceAndDestinationAndDate(from, to, date);
+        return ResponseEntity.ok(busList);
     }
 
 
-    @GetMapping("/search-bus")
-    public String returnBus(@RequestParam("from") String from, @RequestParam("to") String to, @RequestParam("date") String date, Model model){
-        List<Bus> busList =  busService.findBySourceAndDestinationAndDate(from,to,date);
-        model.addAttribute("List", busList);
-        return "Bus";
-    }
-
-    @GetMapping("/book")
-    public String booking(@RequestParam("busId") Long busId, @RequestParam("seats") String seats, Model model){
-        String[] arr=seats.split(",");
-        model.addAttribute("seats", arr);
-        model.addAttribute("busId", busId);
-        //System.out.println(busId+ "seats"+seats);
-        return "passenger";
-    }
-
-
-    @PostMapping("/submitPassengers")
-    public ResponseEntity<String> passengers(@RequestBody List<Passenger> passengers, HttpSession session) throws IOException {
+    @PostMapping("/book")
+    public ResponseEntity<String> passengers(@RequestBody List<Passenger> passengers) throws IOException {
+        User user = securityUtils.getCurrentUser();
+        if (user == null) {
+            return ResponseEntity.status(org.springframework.http.HttpStatus.UNAUTHORIZED).body("User not authenticated");
+        }
+        
         List<Passenger> savedPassenger = busTicketService.saveAll(passengers);
         BusTicket busTicket = new BusTicket();
-        //busTicket.setUser(userController.getCurrentuser());
-        busTicket.setUser((User) session.getAttribute("user"));
+        busTicket.setUser(user);
         StringBuilder sb = new StringBuilder();
         for(int i=0; i<passengers.size(); i++){
             if (i!=passengers.size()-1){
@@ -101,8 +100,7 @@ public class BusController {
         List<Integer> availableSeats=busService.allTickets(busService.getBus(bus.getId()));
         bus.setAvailability(availableSeats.size());
 
-        //Order order = orderService.createBusOrder(busTicket,userController.getCurrentuser());
-        Order order = orderService.createBusOrder(busTicket,(User) session.getAttribute("user"));
+        Order order = orderService.createBusOrder(busTicket, user);
 
         orderService.save(order);
 

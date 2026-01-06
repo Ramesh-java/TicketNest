@@ -11,27 +11,28 @@ import com.example.bookingsystem.Service.OrderService;
 import com.example.bookingsystem.Service.Train.CoachService;
 import com.example.bookingsystem.Service.Train.TrainService;
 import com.example.bookingsystem.Service.Train.TrainTicketService;
-import jakarta.servlet.http.HttpSession;
+import com.example.bookingsystem.config.SecurityUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
 @CrossOrigin(origins = "*")
-@Controller
+@RestController
+@RequestMapping("/api/train")
 public class TrainController {
-    public TrainController(TrainService trainService, CoachService coachService, TrainRepository trainRepository, OrderService orderService, PaymentService paymentService, TrainTicketService trainTicketService) {
+    public TrainController(TrainService trainService, CoachService coachService, TrainRepository trainRepository, OrderService orderService, PaymentService paymentService, TrainTicketService trainTicketService, SecurityUtils securityUtils) {
         this.trainService = trainService;
         this.coachService = coachService;
         this.trainRepository = trainRepository;
         this.orderService = orderService;
         this.paymentService = paymentService;
         this.trainTicketService = trainTicketService;
+        this.securityUtils = securityUtils;
     }
 
 
@@ -45,59 +46,54 @@ public class TrainController {
     private final OrderService orderService;
 
     private final PaymentService paymentService;
-    //@Autowired
-    //private UserController userController;
 
     private final TrainTicketService trainTicketService;
+    
+    private final SecurityUtils securityUtils;
 
-    @GetMapping("/train")
-    public String listOfTrain(Model model){
+    @GetMapping("")
+    public ResponseEntity<List<Train>> listOfTrain(){
         List<Train> trainList = trainService.returnTrain();
-        model.addAttribute("List",trainList);
-        return "Train";
+        return ResponseEntity.ok(trainList);
     }
 
-    @GetMapping("/search-train")
-    public String returnTrain(@RequestParam("from") String from,@RequestParam("to")String to, @RequestParam("date")String date, Model model){
-        List<Train> trainList = trainService.searchTrain(from,to,date);
-        model.addAttribute("List",trainList);
-        return "Train";
+    @GetMapping("/search")
+    public ResponseEntity<List<Train>> returnTrain(@RequestParam("from") String from, @RequestParam("to") String to, @RequestParam("date") String date){
+        List<Train> trainList = trainService.searchTrain(from, to, date);
+        return ResponseEntity.ok(trainList);
     }
 
-    @GetMapping("/train-ticket/{trainId}")
-    public String trainTicket(@PathVariable Long trainId, Model model){
+    @GetMapping("/{trainId}/coaches")
+    public ResponseEntity<List<Coach>> trainTicket(@PathVariable Long trainId){
         List<Coach> coachList = coachService.findByTrainId(trainId);
-        model.addAttribute("coaches",coachList);
-        model.addAttribute("train",trainId);
-        return "TrainCoach";
+        return ResponseEntity.ok(coachList);
     }
 
-    @GetMapping("/bookTicket")
-    public String bookTrainTicket(@RequestParam Long trainId, @RequestParam String coachName, Model model) {
+    @GetMapping("/{trainId}/coach/{coachName}/price")
+    public ResponseEntity<Map<String, Object>> getCoachPrice(@PathVariable Long trainId, @PathVariable String coachName) {
         Train train = trainRepository.findById(trainId).orElse(null);
-        int price = coachService.findPriceByTrainIdAndName(trainId,coachName);
-        model.addAttribute("price", price);
-        model.addAttribute("train", train);
-        model.addAttribute("trainId", trainId);
-        model.addAttribute("coachName", coachName);
-        return "TrainTicket";
-    }
-    @GetMapping("/coach-page/{trainId}/{coachName}")
-    public String bookTrain(@PathVariable Long trainId, @PathVariable String coachName, @RequestParam("tickets") int ticketCount, Model model){
-        model.addAttribute("count", ticketCount);
-        model.addAttribute("trainId", trainId);
-        model.addAttribute("coachName", coachName);
-        return "TrainConfirm";
+        if (train == null) {
+            return ResponseEntity.notFound().build();
+        }
+        int price = coachService.findPriceByTrainIdAndName(trainId, coachName);
+        Map<String, Object> response = new HashMap<>();
+        response.put("train", train);
+        response.put("price", price);
+        response.put("coachName", coachName);
+        return ResponseEntity.ok(response);
     }
 
-    @PostMapping("/submitTrainPassengers/{trainId}/{coachName}/{ticketCount}")
-    public ResponseEntity<String> submitTrainPassenger(@PathVariable Long trainId, @PathVariable String coachName, @PathVariable int ticketCount, @RequestBody Map<String, List<Map<String, String>>> requestBody, HttpSession session) {
+    @PostMapping("/book/{trainId}/{coachName}/{ticketCount}")
+    public ResponseEntity<String> submitTrainPassenger(@PathVariable Long trainId, @PathVariable String coachName, @PathVariable int ticketCount, @RequestBody Map<String, List<Map<String, String>>> requestBody) {
+        User user = securityUtils.getCurrentUser();
+        if (user == null) {
+            return ResponseEntity.status(org.springframework.http.HttpStatus.UNAUTHORIZED).body("User not authenticated");
+        }
 
         List<Map<String, String>> passengers = requestBody.get("passengers");
 
         TrainTicket trainTicket = new TrainTicket();
-        //trainTicket.setUser(userController.getCurrentuser());
-        trainTicket.setUser((User) session.getAttribute("user"));
+        trainTicket.setUser(user);
 
         trainTicket.setTrain(trainRepository.findById(trainId).orElse(null));
         trainTicket.setCoach(coachService.findCoachByNameAndTrainId(coachName,trainId));
@@ -107,8 +103,7 @@ public class TrainController {
         int amount = coachService.findCoachByNameAndTrainId(coachName,trainId).getPrice();
         trainTicket.getCoach().setPrice(amount*ticketCount);
 
-        //Order order = orderService.createTrainOrder(trainTicket,userController.getCurrentuser());
-        Order order = orderService.createTrainOrder(trainTicket,(User) session.getAttribute("user"));
+        Order order = orderService.createTrainOrder(trainTicket, user);
 
         orderService.save(order);
 

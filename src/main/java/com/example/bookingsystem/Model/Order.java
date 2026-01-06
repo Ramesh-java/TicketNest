@@ -24,3 +24,6 @@ public class Order {
     private String bookingType;
     private double totalAmount;
 }
+
+
+

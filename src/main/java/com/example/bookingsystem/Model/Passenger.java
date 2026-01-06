@@ -26,3 +26,6 @@ public class Passenger {
     private String preference;
     private String coach;
 }
+
+
+

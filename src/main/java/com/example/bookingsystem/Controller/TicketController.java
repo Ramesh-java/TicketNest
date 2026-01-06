@@ -6,13 +6,13 @@ import com.example.bookingsystem.Service.Bus.BusService;
 import com.example.bookingsystem.Service.Train.TrainService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/ticket")
+@RequestMapping("/api/ticket")
+@CrossOrigin(origins = "*")
 public class TicketController {
     public TicketController(BusService busService, TrainService trainService) {
         this.busService = busService;
@@ -37,11 +37,6 @@ public class TicketController {
     }
 
 
-    @GetMapping("/coachPage")
-    public String coach(@RequestParam int tickets,Model model){
-        model.addAttribute("count",tickets);
-        return "TrainCoach";
-    }
 }
 /*
 spring.application.name = BookingSystem

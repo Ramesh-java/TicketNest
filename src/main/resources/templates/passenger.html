@@ -166,8 +166,18 @@
 
     <div id="passengerDetails"></div>
 
-    <button onclick="submitForm()"><i class="fas fa-check-circle"></i> Submit</button>
+    <!-- Submit Button -->
+    <button id="submitButton" type="button" onclick="submitForm()">
+        <i class="fas fa-check-circle"></i> Submit
+    </button>
+
+    <!-- Loader (hidden initially) -->
+    <div id="loader" style="display:none; margin-top:15px;">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p>Loading... Please wait</p>
+    </div>
 </div>
+
 
 
 <script th:inline="javascript">
@@ -240,32 +250,51 @@
             passengers.push({ name, age, gender, seatId: seats[i], busId});
         }
 
+        const submitButton = document.getElementById("submitButton");
+        const loader = document.getElementById("loader"); // Example: a hidden spinner element
+
         if (isValid) {
-            fetch("/submitPassengers", {  // Adjust endpoint based on your controller method
+            // Disable the button and show loading text
+            submitButton.disabled = true;
+            submitButton.textContent = "Processing...";
+            loader.style.display = "block"; // show spinner
+
+            fetch("/submitPassengers", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(passengers) // Send as JSON
+                body: JSON.stringify(passengers)
             })
                 .then(response => {
-                    if (!response.ok){
+                    if (!response.ok) {
                         throw new Error("Failed to submit passenger details.");
-                        //window.location.href = response.url;
-                    }return response.text();
+                    }
+                    return response.text();
                 })
-                .then(url =>{
+                .then(url => {
                     console.log("Redirecting to:", url);
-                    window.location.href=url;
+                    window.location.href = url;
                 })
                 .catch(error => {
                     console.error("Error:", error);
                     alert("Failed to submit passenger details.");
+                })
+                .finally(() => {
+                    // Restore button state if something goes wrong
+                    submitButton.disabled = false;
+                    submitButton.textContent = "Submit";
+                    loader.style.display = "none";
                 });
         } else {
             alert("Please fill in all passenger details correctly.");
         }
+
     }
+
+
 </script>
+
+
 </body>
 </html>
