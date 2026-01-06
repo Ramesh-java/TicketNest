@@ -184,12 +184,29 @@ TicketNest-main/
 
 ## 🔐 Security Configuration
 
-The application uses Spring Security with:
-- BCrypt password encoding
-- CSRF protection (currently disabled for development)
-- Permissive access control (all endpoints accessible)
+CustomUserDetailsService
+-   Loads user details from database
+JwtTokenProvider
+-   Generates & validates JWT tokens
+JwtTokenFilter
+-   Intercepts requests and validates JWT
+SecurityUtils
+-   Helper methods for security context
 
-**⚠️ Important**: Update security configuration for production use with proper authentication and authorization.
+WebConfig
+-   CORS & security configuration
+
+Key Characteristics
+-   Stateless authentication
+
+-   Token-based authorization
+
+-   CSRF disabled for API usage (dev mode)
+
+-   Ready for role-based access control
+
+⚠️ For production:
+Enable stricter endpoint security & role rules.
 
 ## 💳 Payment Integration
 
